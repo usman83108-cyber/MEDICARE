@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medicare+ | Personal medication organizer — Mohammed Usman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <style>
+    :root {
+      --radius: 12px;
+      --background: #f6f4ef;
+      --foreground: #122133;
+      --card: #ffffff;
+      --primary: #156299;
+      --primary-hover: #0f4f7d;
+      --primary-foreground: #f8fbff;
+      --secondary: #e8f1f8;
+      --secondary-foreground: #144369;
+      --muted: #efede6;
+      --muted-foreground: #5c6b7c;
+      --accent: #fcebe1;
+      --accent-foreground: #8f4219;
+      --success-bg: #e5f6f3;
+      --success-fg: #0e6b5e;
+      --destructive: #c93b32;
+      --destructive-foreground: #fff9f8;
+      --border: #e3dfd4;
+      --ring: #2980b9;
+      --chart-2: #1fa395;
+      --chart-4: #d97736;
+      --sidebar: #0e1e30;
+      --sidebar-foreground: #f1f5f9;
+      --sidebar-primary: #4fd1c5;
+      --sidebar-accent: #182f49;
+      --sidebar-border: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 1px 2px rgba(14, 30, 48, 0.04);
+      --shadow-md: 0 10px 28px -6px rgba(14, 30, 48, 0.08), 0 2px 6px rgba(14, 30, 48, 0.04);
+      --shadow-lg: 0 20px 44px -12px rgba(14, 30, 48, 0.16);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; border-color: var(--border); }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+    .btn:hover { background: var(--primary-hover); box-shadow: 0 4px 14px rgba(21, 98, 153, 0.25); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+    .btn-outline { background: var(--card); color: var(--foreground); border-color: var(--border); box-shadow: var(--shadow-sm); }
+    .btn-outline:hover { background: var(--muted); box-shadow: none; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.24); box-shadow: none; }
+    .btn-ghost { background: transparent; color: inherit; padding: 7px; min-height: 34px; border-radius: 8px; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); box-shadow: none; }
+    .btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+    .btn-destructive:hover { background: #a82c24; box-shadow: none; }
+    .btn-sm { min-height: 32px; padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-link { background: transparent; color: var(--primary); padding: 0; min-height: auto; font-weight: 700; border: 0; }
+    .btn-link:hover { background: transparent; text-decoration: underline; box-shadow: none; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fcfcfa;
+      color: var(--foreground);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      background: var(--card);
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.16);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--success-bg); color: var(--success-fg); }
+    .badge-outline { background: transparent; border: 1px solid var(--border); color: var(--muted-foreground); }
+    .badge-destructive { background: var(--accent); color: var(--accent-foreground); border: 1px solid rgba(217, 119, 54, 0.25); }
+
+    /* Auth Lock Screen */
+    .auth-page {
+      display: grid;
+      min-height: 100vh;
+      grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+    }
+
+    .auth-context {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 5vw, 64px);
+      background: var(--sidebar);
+      color: #ffffff;
+    }
+
+    .auth-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .auth-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(155deg, rgba(14, 30, 48, 0.88) 0%, rgba(14, 30, 48, 0.68) 52%, rgba(14, 30, 48, 0.92) 100%);
+    }
+
+    .auth-context > *:not(.auth-hero-img):not(.auth-hero-scrim) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      width: fit-content;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand-symbol {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      background: rgba(79, 209, 197, 0.18);
+      backdrop-filter: blur(8px);
+      color: var(--sidebar-primary);
+    }
+
+    .brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-name span { color: var(--sidebar-primary); }
+
+    .auth-context-copy { max-width: 470px; padding: 48px 0; }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      color: var(--sidebar-primary);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--muted-foreground);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .auth-context-copy h1 {
+      max-width: 11ch;
+      margin: 18px 0 14px;
+      font-size: clamp(36px, 4.2vw, 52px);
+      font-weight: 800;
+      line-height: 1.06;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .auth-context-copy > p {
+      max-width: 42ch;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.9);
+    }
+
+    .auth-promise {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(14, 30, 48, 0.55);
+      backdrop-filter: blur(8px);
+      color: #e2f8f5;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .auth-context-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: rgba(241, 245, 249, 0.8);
+    }
+    .publisher-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .auth-form-region {
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: clamp(24px, 4vw, 48px);
+      background: var(--background);
+    }
+    .auth-form-card {
+      width: min(100%, 430px);
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-form-card h2 { margin: 10px 0 0; font-size: 28px; font-weight: 800; }
+    .muted-copy { margin: 8px 0 22px; color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
+
+    .form-stack { display: grid; gap: 14px; }
+    .field-label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; color: var(--foreground); }
+    .field-label small { color: var(--muted-foreground); font-size: 11px; font-weight: 400; }
+    .two-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .password-wrap { position: relative; display: flex; align-items: center; }
+    .password-wrap .input { padding-right: 40px; }
+    .password-toggle {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: 0;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+    }
+    .password-toggle:hover { background: var(--muted); color: var(--foreground); }
+
+    .submit-button { width: 100%; margin-top: 4px; min-height: 44px; font-size: 14px; }
+    .form-message { margin: 0; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+    .form-error { background: var(--destructive); color: var(--destructive-foreground); }
+    .form-success { background: var(--success-bg); color: var(--success-fg); }
+
+    .auth-switch { margin: 18px 0 0; color: var(--muted-foreground); font-size: 12px; text-align: center; }
+    .text-action-link {
+      background: transparent;
+      border: 0;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .reset-confirm-box {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--muted);
+      text-align: left;
+    }
+    .reset-confirm-box p { margin: 0; color: var(--foreground); font-size: 12px; line-height: 1.5; }
+    .reset-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .auth-disclaimer { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 11px; line-height: 1.6; text-align: center; }
+
+    /* App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 26px 16px 18px;
+      background: var(--sidebar);
+      color: var(--sidebar-foreground);
+      border-right: 1px solid var(--sidebar-border);
+    }
+    .sidebar-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 6px 28px;
+    }
+    .mobile-lock { display: none; }
+    .app-navigation { display: grid; gap: 4px; }
+    .nav-link {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: rgba(241, 245, 249, 0.78);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .nav-link:hover { background: var(--sidebar-accent); color: #ffffff; }
+    .nav-link.is-active {
+      background: linear-gradient(90deg, rgba(79, 209, 197, 0.18), rgba(21, 98, 153, 0.24));
+      color: var(--sidebar-primary);
+      box-shadow: inset 3px 0 0 var(--sidebar-primary);
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .publisher-pill {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--sidebar-border);
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(241, 245, 249, 0.75);
+    }
+    .publisher-pill strong { display: block; color: #ffffff; font-size: 12px; margin-top: 2px; }
+
+    .sidebar-account {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 4px 0;
+      border-top: 1px solid var(--sidebar-border);
+    }
+    .account-avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--chart-2));
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .account-copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
+    .account-copy strong, .account-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .account-copy strong { font-size: 12px; color: #ffffff; }
+    .account-copy small { color: #9ec4dc; font-size: 11px; }
+
+    .main-area {
+      width: 100%;
+      max-width: 1480px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 24px clamp(18px, 3vw, 42px) 32px;
+    }
+    .app-topbar {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .topbar-date { margin: 4px 0 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .account-summary {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-stack { display: grid; gap: 22px; min-width: 0; }
+    .page-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .page-intro h1 { margin: 7px 0 0; font-size: 28px; font-weight: 800; line-height: 1.18; }
+    .page-description { margin: 7px 0 0; color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
+
+    /* Hero Banner with Real-Life Photo */
+    .welcome-band {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      min-height: 210px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 32px;
+      border-radius: 16px;
+      background: var(--sidebar);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+    .welcome-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      z-index: 0;
+    }
+    .welcome-banner-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(95deg, rgba(14, 30, 48, 0.94) 0%, rgba(14, 30, 48, 0.80) 48%, rgba(14, 30, 48, 0.32) 100%);
+    }
+    .welcome-copy { position: relative; z-index: 2; max-width: 540px; }
+    .welcome-copy .eyebrow { color: var(--sidebar-primary); }
+    .welcome-copy h1 { margin: 10px 0 8px; font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+    .welcome-copy > p { margin: 0; color: rgba(241, 245, 249, 0.9); font-size: 14px; line-height: 1.6; }
+    .welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    /* Stat Cards */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .stat-tile {
+      position: relative;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .stat-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stat-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--secondary);
+      color: var(--primary);
+    }
+    .stat-icon.tone-teal { background: var(--success-bg); color: var(--success-fg); }
+    .stat-icon.tone-amber { background: var(--accent); color: var(--accent-foreground); }
+    .stat-icon.tone-slate { background: var(--muted); color: var(--foreground); }
+    .stat-label { margin: 0; color: var(--muted-foreground); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; }
+    .stat-tile strong { display: block; margin-top: 12px; font-family: var(--font-display); font-size: 31px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat-note { margin: 7px 0 0; color: var(--muted-foreground); font-size: 11px; }
+
+    /* Surface Cards */
+    .overview-grid, .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+      gap: 20px;
+    }
+    .surface {
+      min-width: 0;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .section-heading h2 { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+
+    .list-rows { display: grid; }
+    .list-row {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid var(--border);
+    }
+    .list-row:first-child { border-top: 0; padding-top: 4px; }
+    .list-row:last-child { padding-bottom: 2px; }
+    .row-main { display: grid; flex: 1; min-width: 0; gap: 3px; }
+    .row-main strong { overflow-wrap: anywhere; font-size: 13px; font-weight: 700; }
+    .row-main > span, .row-main small { overflow-wrap: anywhere; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
+
+    .row-symbol {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--secondary);
+      color: var(--primary);
+    }
+    .row-symbol.is-alert { background: var(--accent); color: var(--accent-foreground); }
+    .row-symbol.is-taken { background: var(--success-bg); color: var(--success-fg); }
+    .row-symbol.is-skipped { background: var(--muted); color: var(--muted-foreground); }
+
+    .rx-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .stock-edit { display: flex; align-items: center; gap: 6px; }
+    .stock-edit input { width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+    .time-chip {
+      display: grid;
+      min-width: 64px;
+      min-height: 38px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .dose-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+
+    .empty-state { display: grid; justify-items: center; gap: 8px; padding: 26px 14px; text-align: center; }
+    .empty-state strong { font-size: 14px; }
+    .empty-state p, .supporting-copy { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+    .supporting-copy { margin: 8px 0 14px; }
+
+    .notice-band {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .notice-band strong { font-size: 13px; }
+    .notice-band p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; }
+    .safety-note { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted-foreground); font-size: 11px; line-height: 1.6; }
+    .app-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-size: 11px;
+    }
+    .footer-publisher { font-weight: 700; color: var(--foreground); }
+
+    .upload-zone {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 24px 16px;
+      border: 1.5px dashed var(--ring);
+      border-radius: 12px;
+      background: var(--secondary);
+      text-align: center;
+      cursor: pointer;
+    }
+    .upload-zone strong { font-size: 13px; overflow-wrap: anywhere; }
+    .upload-zone span { color: var(--muted-foreground); font-size: 11px; }
+
+    .profile-summary { display: flex; align-items: center; gap: 12px; padding: 4px 0 16px; }
+    .profile-summary > div { display: grid; gap: 2px; }
+    .profile-summary strong { font-size: 14px; }
+    .profile-summary > div span { color: var(--muted-foreground); font-size: 12px; }
+
+    .report-progress { width: min(160px, 36%); height: 8px; accent-color: var(--primary); }
+
+    .toast-region {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 60;
+      display: grid;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast-item {
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .toast-item.is-error { background: var(--destructive); color: var(--destructive-foreground); border-color: var(--destructive); }
+    .toast-item.is-success { background: var(--success-bg); color: var(--success-fg); border-color: rgba(14, 107, 94, 0.25); }
+
+    @media (max-width: 1050px) {
+      .app-shell { grid-template-columns: 224px minmax(0, 1fr); }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid, .content-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell { display: block; }
+      .sidebar { position: sticky; z-index: 20; top: 0; width: 100%; height: auto; padding: 10px 12px 8px; }
+      .sidebar-topline { margin: 0 2px 8px; }
+      .mobile-lock { display: inline-flex; }
+      .app-navigation { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+      .app-navigation::-webkit-scrollbar { display: none; }
+      .nav-link { min-width: 78px; min-height: 42px; flex: 0 0 auto; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 8px; font-size: 10px; }
+      .nav-link.is-active { box-shadow: inset 0 -2px 0 var(--sidebar-primary); }
+      .sidebar-bottom, .account-summary { display: none; }
+      .main-area { padding: 16px 14px 24px; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .auth-page { display: block; }
+      .auth-context { padding: 20px 18px; min-height: 210px; }
+      .auth-context-copy { padding: 20px 0 8px; }
+      .auth-promise { display: none; }
+      .auth-form-region { padding: 20px 16px 28px; }
+      .list-row.is-editable { flex-wrap: wrap; }
+      .stock-edit { margin-left: 50px; }
+      .welcome-band { padding: 22px 20px; min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PUBLISHER_NAME = "Mohammed Usman";
+      const STORAGE_KEYS = {
+        password: "medicareplus_password_config_v1",
+        profile: "medicareplus_profile_v1",
+        medicines: "medicareplus_medicines_v1",
+        doses: "medicareplus_dose_logs_v1",
+        prescriptions: "medicareplus_prescriptions_v1",
+        unlocked: "medicareplus_unlocked_v1",
+      };
+      const DB_NAME = "medicareplus_files_db";
+      const STORE_NAME = "prescriptions";
+      const MIN_PASSWORD_LEN = 4;
+      const MAX_FILE_BYTES = 5 * 1024 * 1024;
+      const ALLOWED_EXTS = ["png", "jpg", "jpeg", "pdf"];
+
+      const NAV_ITEMS = [
+        { id: "dashboard", label: "Overview", icon: "grid" },
+        { id: "medicines", label: "Medicines", icon: "pill" },
+        { id: "reminders", label: "Reminders", icon: "bell" },
+        { id: "prescriptions", label: "Prescriptions", icon: "file" },
+        { id: "refill", label: "Refill watch", icon: "refresh" },
+        { id: "family", label: "Family view", icon: "users" },
+        { id: "reports", label: "Reports", icon: "chart" },
+        { id: "settings", label: "Settings", icon: "gear" },
+      ];
+
+      let currentRoute = "dashboard";
+      let showAuthPassword = false;
+      let showResetConfirm = false;
+      let authError = "";
+      let authInfo = "";
+      let selectedFile = null;
+      let prescriptionLinks = {};
+      let notificationsEnabled = false;
+      let reminderTimer = null;
+
+      function iconSvg(name, size) {
+        const s = size || 17;
+        const attrs = `width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;
+        switch (name) {
+          case "heart": return `<svg ${attrs}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-2 2 4 1.5-2H21"/></svg>`;
+          case "shield": return `<svg ${attrs}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`;
+          case "lock": return `<svg ${attrs}><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+          case "key": return `<svg ${attrs}><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/></svg>`;
+          case "eye": return `<svg ${attrs}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+          case "eyeOff": return `<svg ${attrs}><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94"/><path d="M9.9 4.24A10.94 10.94 0 0 1 12 5c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
+          case "grid": return `<svg ${attrs}><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`;
+          case "pill": return `<svg ${attrs}><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>`;
+          case "bell": return `<svg ${attrs}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+          case "file": return `<svg ${attrs}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`;
+          case "refresh": return `<svg ${attrs}><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`;
+          case "users": return `<svg ${attrs}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+          case "chart": return `<svg ${attrs}><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`;
+          case "gear": return `<svg ${attrs}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`;
+          case "plus": return `<svg ${attrs}><path d="M5 12h14"/><path d="M12 5v14"/></svg>`;
+          case "check": return `<svg ${attrs}><path d="M20 6 9 17l-5-5"/></svg>`;
+          case "clock": return `<svg ${attrs}><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`;
+          case "alert": return `<svg ${attrs}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`;
+          case "trash": return `<svg ${attrs}><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`;
+          case "upload": return `<svg ${attrs}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
+          case "arrow": return `<svg ${attrs}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+          case "award": return `<svg ${attrs}><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+          default: return "";
+        }
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg, type) {
+        const region = document.getElementById("toast-region");
+        const el = document.createElement("div");
+        el.className = `toast-item ${type === "error" ? "is-error" : "is-success"}`;
+        el.textContent = msg;
+        region.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      function genId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      }
+
+      function localDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function normalizeTimes(value) {
+        const list = String(value).split(",").map((s) => s.trim()).filter(Boolean);
+        const valid = list.length > 0 && list.every((t) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t));
+        return valid ? Array.from(new Set(list)).join(", ") : null;
+      }
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function fallbackDigest(str) {
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      }
+
+      async function hashSecret(password, salt) {
+        const payload = `${salt}:${password}`;
+        if (window.crypto && crypto.subtle) {
+          try {
+            const bytes = new TextEncoder().encode(payload);
+            const buf = await crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+          } catch {}
+        }
+        return fallbackDigest(payload);
+      }
+
+      function makeSalt() {
+        if (window.crypto && crypto.getRandomValues) {
+          const arr = new Uint8Array(16);
+          crypto.getRandomValues(arr);
+          return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function hasPasswordConfigured() {
+        const cfg = readJson(STORAGE_KEYS.password, null);
+        return Boolean(cfg && cfg.salt && cfg.hash);
+      }
+
+      function isUnlocked() {
+        return hasPasswordConfigured() && sessionStorage.getItem(STORAGE_KEYS.unlocked) === "1";
+      }
+
+      function getProfile() {
+        const p = readJson(STORAGE_KEYS.profile, {});
+        return {
+          id: p.id || "local-member",
+          name: (p.name && String(p.name).trim()) || "Member",
+          language: ["en", "hi", "ml"].includes(p.language) ? p.language : "en",
+        };
+      }
+
+      function getMedicines() {
+        const list = readJson(STORAGE_KEYS.medicines, []);
+        return [...list].sort((a, b) => (a.active !== b.active ? (a.active ? -1 : 1) : a.name.localeCompare(b.name)));
+      }
+
+      function getDoses() {
+        const list = readJson(STORAGE_KEYS.doses, []);
+        return [...list].sort((a, b) => String(b.logged_at).localeCompare(String(a.logged_at)));
+      }
+
+      function getPrescriptions() {
+        const list = readJson(STORAGE_KEYS.prescriptions, []);
+        return [...list].sort((a, b) => String(b.uploaded_at).localeCompare(String(a.uploaded_at)));
+      }
+
+      function openFilesDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+              req.result.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveBlob(path, blob) {
+        const db = await openFilesDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(blob, path);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      async function loadBlob(path) {
+        const db = await openFilesDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(path);
+          req.onsuccess = () => { db.close(); resolve(req.result || null); };
+          req.onerror = () => { db.close(); reject(req.error); };
+        });
+      }
+
+      async function removeBlob(path) {
+        const db = await openFilesDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete(path);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      async function preloadPrescriptionThumbnails() {
+        const records = getPrescriptions();
+        for (const item of records) {
+          const ext = String(item.original_name || "").split(".").pop().toLowerCase();
+          if (["png", "jpg", "jpeg"].includes(ext) && !prescriptionLinks[item.id]) {
+            try {
+              const blob = await loadBlob(item.storage_path);
+              if (blob) {
+                prescriptionLinks[item.id] = URL.createObjectURL(blob);
+                if (currentRoute === "prescriptions" && isUnlocked()) render();
+              }
+            } catch {}
+          }
+        }
+      }
+
+      function startReminderPolling() {
+        if (reminderTimer) clearInterval(reminderTimer);
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        notificationsEnabled = true;
+        const sent = new Set();
+        reminderTimer = setInterval(() => {
+          if (!isUnlocked()) return;
+          const now = new Date();
+          const hhmm = now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", hour12: false });
+          const meds = getMedicines().filter((m) => m.active);
+          for (const med of meds) {
+            const times = med.times.split(",").map((t) => t.trim());
+            const key = `${localDateKey(now)}:${med.id}:${hhmm}`;
+            if (times.includes(hhmm) && !sent.has(key)) {
+              sent.add(key);
+              new Notification(`Check your ${med.name} schedule`, {
+                body: `Saved reminder time: ${hhmm}. Follow your healthcare professional's instructions.`,
+              });
+            }
+          }
+        }, 30000);
+      }
+
+      function renderAuth() {
+        const hasPw = hasPasswordConfigured();
+        return `
+          <main class="auth-page">
+            <section class="auth-context" aria-label="Medicare+">
+              <img class="auth-hero-img" src="assets/auth-hero.jpg" alt="Sunlit wooden morning table with a weekly pill organizer, ceramic mug of tea, and glass of water" />
+              <div class="auth-hero-scrim" aria-hidden="true"></div>
+
+              <div class="brand-lockup">
+                <span class="brand-symbol">${iconSvg("heart", 21)}</span>
+                <span class="brand-name">Medicare<span>+</span></span>
+              </div>
+
+              <div class="auth-context-copy">
+                <span class="glass-pill">${iconSvg("shield", 13)} Personal Medicine Companion</span>
+                <h1>Keep your routine in view.</h1>
+                <p>Organize your medicine schedule, note each dose with confidence, and store prescription documents privately on this device.</p>
+                <div class="auth-promise">${iconSvg("lock", 16)}<span>Protected by your personal access password. No email address or cloud sign-in required.</span></div>
+              </div>
+
+              <div class="auth-context-foot">
+                <span>For personal organization only. Follow instructions from your healthcare professional.</span>
+                <span class="publisher-tag">${iconSvg("award", 13)} Published by ${esc(PUBLISHER_NAME)}</span>
+              </div>
+            </section>
+
+            <section class="auth-form-region">
+              <div class="auth-form-card">
+                <p class="eyebrow">${hasPw ? "PASSWORD LOCK" : "FIRST-TIME SETUP"}</p>
+                <h2>${hasPw ? "Enter password" : "Create your password"}</h2>
+                <p class="muted-copy">${hasPw
+                  ? "Unlock your Medicare+ medicine overview and personal records."
+                  : "Set a password to protect Medicare+ on this device. No sign-in or email is required."}</p>
+
+                <form id="auth-form" class="form-stack">
+                  ${!hasPw ? `
+                    <label class="field-label">Your name (optional)
+                      <input id="auth-name" class="input" autocomplete="name" placeholder="Member" />
+                    </label>
+                  ` : ""}
+                  <label class="field-label">${hasPw ? "Password" : "Access password"}
+                    <div class="password-wrap">
+                      <input id="auth-password" class="input" type="${showAuthPassword ? "text" : "password"}" autocomplete="${hasPw ? "current-password" : "new-password"}" placeholder="${hasPw ? "Enter your password" : "At least 4 characters"}" required />
+                      <button type="button" id="toggle-pw" class="password-toggle" aria-label="${showAuthPassword ? "Hide password" : "Show password"}">${iconSvg(showAuthPassword ? "eyeOff" : "eye", 16)}</button>
+                    </div>
+                  </label>
+                  ${!hasPw ? `
+                    <label class="field-label">Confirm password
+                      <input id="auth-confirm" class="input" type="${showAuthPassword ? "text" : "password"}" autocomplete="new-password" placeholder="Re-enter your password" required />
+                    </label>
+                  ` : ""}
+                  ${authError ? `<p class="form-message form-error" role="alert">${esc(authError)}</p>` : ""}
+                  ${authInfo ? `<p class="form-message form-success" role="status">${esc(authInfo)}</p>` : ""}
+                  <button class="btn submit-button" type="submit">
+                    ${iconSvg(hasPw ? "lock" : "key", 16)}
+                    <span>${hasPw ? "Unlock Medicare+" : "Set password & open"}</span>
+                    ${iconSvg("arrow", 16)}
+                  </button>
+                </form>
+
+                ${hasPw ? `
+                  <div class="auth-switch">
+                    ${!showResetConfirm
+                      ? `<button type="button" id="open-reset-btn" class="text-action-link">Forgot password? Reset lock</button>`
+                      : `<div class="reset-confirm-box">
+                          <p>Resetting the password clears saved medicines, dose logs, and prescriptions on this browser.</p>
+                          <div class="reset-confirm-actions">
+                            <button type="button" id="confirm-reset-btn" class="btn btn-destructive btn-sm">Clear data &amp; reset password</button>
+                            <button type="button" id="cancel-reset-btn" class="btn btn-outline btn-sm">Cancel</button>
+                          </div>
+                        </div>`}
+                  </div>
+                ` : ""}
+
+                <p class="auth-disclaimer">
+                  Medicare+ · Published by <strong>${esc(PUBLISHER_NAME)}</strong><br />
+                  Does not diagnose, prescribe, or recommend doses.
+                </p>
+              </div>
+            </section>
+          </main>
+        `;
+      }
+
+      function renderDashboard(profile, medicines, doses, prescriptions) {
+        const activeMeds = medicines.filter((m) => m.active);
+        const lowStock = activeMeds.filter((m) => m.stock <= m.refill_threshold);
+        const todayKey = localDateKey(new Date());
+        const takenToday = doses.filter((d) => d.status === "taken" && String(d.scheduled_time).startsWith(todayKey)).length;
+        const medById = new Map(medicines.map((m) => [m.id, m]));
+        const firstName = profile.name.trim().split(/\s+/)[0] || "there";
+
+        return `
+          <div class="page-stack">
+            <section class="welcome-band">
+              <img class="welcome-banner-img" src="assets/dashboard-banner.jpg" alt="Sunlit wooden countertop with amber bottle, modern pill case, water carafe, and eucalyptus" />
+              <div class="welcome-banner-scrim" aria-hidden="true"></div>
+              <div class="welcome-copy">
+                <p class="eyebrow">YOUR PERSONAL MEDICINE COMPANION</p>
+                <h1>Good to see you, ${esc(firstName)}.</h1>
+                <p>A calm, organized overview of your daily medication routine, stock levels, and private records.</p>
+                <div class="welcome-actions">
+                  <button class="btn" data-nav="medicines">${iconSvg("plus", 16)} Add medicine</button>
+                  <button class="btn btn-glass" data-nav="reminders">${iconSvg("bell", 16)} Today's reminders</button>
+                </div>
+              </div>
+            </section>
+
+            <div class="stat-grid">
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">ACTIVE MEDICINES</p><span class="stat-icon">${iconSvg("pill", 17)}</span></div>
+                <strong>${activeMeds.length}</strong>
+                <p class="stat-note">In your current list</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">DOSES MARKED TODAY</p><span class="stat-icon tone-teal">${iconSvg("check", 17)}</span></div>
+                <strong>${takenToday}</strong>
+                <p class="stat-note">Recorded as taken</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">LOW-STOCK ITEMS</p><span class="stat-icon tone-amber">${iconSvg("alert", 17)}</span></div>
+                <strong>${lowStock.length}</strong>
+                <p class="stat-note">At or below your threshold</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">PRESCRIPTION FILES</p><span class="stat-icon tone-slate">${iconSvg("file", 17)}</span></div>
+                <strong>${prescriptions.length}</strong>
+                <p class="stat-note">Saved on this device</p>
+              </article>
+            </div>
+
+            <div class="overview-grid">
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">YOUR ROUTINE</p><h2>Medicine list</h2></div>
+                  <button class="btn btn-link" data-nav="medicines">Manage list</button>
+                </div>
+                ${activeMeds.length ? `
+                  <div class="list-rows">
+                    ${activeMeds.slice(0, 5).map((m) => `
+                      <div class="list-row">
+                        <span class="row-symbol">${iconSvg("pill", 17)}</span>
+                        <div class="row-main"><strong>${esc(m.name)}</strong><span>${esc(m.dosage)} · ${esc(m.frequency)} · ${esc(m.times)}</span></div>
+                        <span class="badge tabular ${m.stock <= m.refill_threshold ? "badge-destructive" : "badge-success"}">${m.stock} left</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : `<div class="empty-state"><strong>No medicines added yet</strong><p>Add the medicine names and schedule confirmed by your healthcare professional.</p><button class="btn" data-nav="medicines">${iconSvg("plus", 16)} Add a medicine</button></div>`}
+              </section>
+
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">STOCK MONITOR</p><h2>Refill attention</h2></div>
+                  <span class="badge badge-outline tabular">${lowStock.length} items</span>
+                </div>
+                ${lowStock.length ? `
+                  <div class="list-rows">
+                    ${lowStock.slice(0, 4).map((m) => `
+                      <div class="list-row">
+                        <span class="row-symbol is-alert">${iconSvg("alert", 17)}</span>
+                        <div class="row-main"><strong>${esc(m.name)}</strong><span>${m.stock} remaining · threshold ${m.refill_threshold}</span></div>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : `<p class="supporting-copy">All saved stock levels are comfortably above their refill thresholds.</p>`}
+                <p class="supporting-copy">Review refill needs with your usual pharmacy.</p>
+                <button class="btn btn-outline" data-nav="refill">Review refill watch</button>
+              </section>
+            </div>
+
+            <section class="surface">
+              <div class="section-heading">
+                <div><p class="eyebrow">RECENT ACTIVITY</p><h2>Dose history</h2></div>
+                <button class="btn btn-link" data-nav="reports">View reports</button>
+              </div>
+              ${doses.length ? `
+                <div class="list-rows">
+                  ${doses.slice(0, 6).map((d) => {
+                    const med = medById.get(d.medicine_id);
+                    return `
+                      <div class="list-row">
+                        <span class="row-symbol ${d.status === "taken" ? "is-taken" : "is-skipped"}">${iconSvg(d.status === "taken" ? "check" : "clock", 17)}</span>
+                        <div class="row-main"><strong>${esc(med ? med.name : "Medicine")}</strong><span class="tabular">${esc(d.scheduled_time)}</span></div>
+                        <span class="badge ${d.status === "taken" ? "badge-success" : "badge-outline"}">${d.status === "taken" ? "Taken" : "Skipped"}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `<div class="empty-state"><strong>No dose records yet</strong><p>When you mark a scheduled dose in Reminders, it will appear here.</p></div>`}
+            </section>
+            <p class="safety-note">${iconSvg("shield", 15)} Medicare+ keeps records you enter; it does not prescribe or recommend doses.</p>
+          </div>
+        `;
+      }
+
+      function renderMedicines(medicines) {
+        const activeCount = medicines.filter((m) => m.active).length;
+        return `
+          <div class="page-stack">
+            <div class="page-intro">
+              <div><p class="eyebrow">MEDICINE LIBRARY</p><h1>My medicines</h1><p class="page-description">Keep your medicine list and stock details up to date.</p></div>
+            </div>
+            <div class="content-grid">
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">YOUR LIST</p><h2>Saved medicines</h2></div>
+                  <span class="badge tabular">${activeCount} active</span>
+                </div>
+                ${medicines.length ? `
+                  <div class="list-rows">
+                    ${medicines.map((m) => `
+                      <article class="list-row is-editable">
+                        <span class="row-symbol">${iconSvg("pill", 17)}</span>
+                        <div class="row-main">
+                          <strong>${esc(m.name)}</strong>
+                          <span>${esc(m.dosage)} · ${esc(m.frequency)} · <span class="tabular">${esc(m.times)}</span></span>
+                          ${m.instructions ? `<small>${esc(m.instructions)}</small>` : ""}
+                        </div>
+                        <form class="stock-edit" data-stock-form="${esc(m.id)}">
+                          <input class="input" type="number" min="0" step="1" value="${m.stock}" aria-label="${esc(m.name)} stock count" />
+                          <button class="btn btn-outline btn-sm" type="submit">Save</button>
+                        </form>
+                        <button class="btn btn-ghost" type="button" data-delete-med="${esc(m.id)}" title="Remove medicine" aria-label="Remove ${esc(m.name)}">${iconSvg("trash", 16)}</button>
+                      </article>
+                    `).join("")}
+                  </div>
+                ` : `<div class="empty-state"><strong>Your list is empty</strong><p>Add a medicine and its schedule to get started.</p></div>`}
+              </section>
+
+              <section class="surface">
+                <div class="section-heading"><div><p class="eyebrow">NEW ENTRY</p><h2>Add a medicine</h2></div></div>
+                <form id="add-medicine-form" class="form-stack">
+                  <label class="field-label">Medicine name<input id="med-name" class="input" placeholder="Name on the package" required /></label>
+                  <label class="field-label">Dosage as prescribed<input id="med-dosage" class="input" placeholder="For example, 1 tablet" required /></label>
+                  <label class="field-label">Frequency
+                    <select id="med-frequency" class="select">
+                      <option value="Daily">Daily</option>
+                      <option value="Twice daily">Twice daily</option>
+                      <option value="Three times daily">Three times daily</option>
+                      <option value="As prescribed">As prescribed</option>
+                      <option value="Weekly">Weekly</option>
+                    </select>
+                  </label>
+                  <label class="field-label">Reminder times<input id="med-times" class="input" value="08:00" placeholder="08:00, 20:00" required /><small>Use 24-hour times, separated by commas.</small></label>
+                  <div class="two-fields">
+                    <label class="field-label">Current stock<input id="med-stock" class="input" type="number" min="0" step="1" value="10" /></label>
+                    <label class="field-label">Low-stock alert at<input id="med-threshold" class="input" type="number" min="0" step="1" value="5" /></label>
+                  </div>
+                  <label class="field-label">Notes from your prescription<textarea id="med-notes" class="textarea" rows="3" placeholder="Optional notes"></textarea></label>
+                  <button class="btn" type="submit">${iconSvg("plus", 16)} Add medicine</button>
+                </form>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderReminders(medicines, doses) {
+        const activeMeds = medicines.filter((m) => m.active);
+        const today = localDateKey(new Date());
+        const logged = new Map(
+          doses.filter((d) => String(d.scheduled_time).startsWith(today)).map((d) => [`${d.medicine_id}:${String(d.scheduled_time).slice(11, 16)}`, d.status])
+        );
+        const rows = activeMeds.flatMap((m) =>
+          m.times.split(",").map((t) => t.trim()).filter(Boolean).map((time) => ({ med: m, time, status: logged.get(`${m.id}:${time}`) }))
+        );
+
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">DAILY PLAN</p><h1>Reminders</h1><p class="page-description">See saved medicine times and record each dose.</p></div></div>
+            <section class="surface">
+              <div class="section-heading">
+                <div><p class="eyebrow">TODAY'S SCHEDULE</p><h2>Scheduled medicines</h2></div>
+                <button class="btn btn-outline" id="enable-notif-btn" ${notificationsEnabled ? "disabled" : ""}>${iconSvg("bell", 16)} ${notificationsEnabled ? "Notifications on" : "Enable notifications"}</button>
+              </div>
+              ${rows.length ? `
+                <div class="list-rows">
+                  ${rows.map(({ med, time, status }) => `
+                    <div class="list-row">
+                      <span class="time-chip">${esc(time)}</span>
+                      <div class="row-main"><strong>${esc(med.name)}</strong><span>${esc(med.dosage)}${med.instructions ? ` · ${esc(med.instructions)}` : ""}</span></div>
+                      ${status
+                        ? `<span class="badge ${status === "taken" ? "badge-success" : "badge-outline"}">${status === "taken" ? "Taken" : "Skipped"}</span>`
+                        : `<div class="dose-actions">
+                            <button class="btn btn-sm" data-dose-med="${esc(med.id)}" data-dose-time="${esc(time)}" data-dose-status="taken">${iconSvg("check", 14)} Taken</button>
+                            <button class="btn btn-outline btn-sm" data-dose-med="${esc(med.id)}" data-dose-time="${esc(time)}" data-dose-status="skipped">Skip</button>
+                          </div>`}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : `<div class="empty-state"><strong>No reminders yet</strong><p>Add medicine entries and reminder times first.</p></div>`}
+            </section>
+            <section class="surface">
+              <div class="section-heading"><div><p class="eyebrow">RECENT RECORDS</p><h2>Dose history</h2></div></div>
+              ${doses.length ? `
+                <div class="list-rows">
+                  ${doses.slice(0, 12).map((d) => {
+                    const med = medicines.find((m) => m.id === d.medicine_id);
+                    return `
+                      <div class="list-row">
+                        <span class="row-symbol ${d.status === "taken" ? "is-taken" : "is-skipped"}">${iconSvg(d.status === "taken" ? "check" : "clock", 17)}</span>
+                        <div class="row-main"><strong>${esc(med ? med.name : "Medicine")}</strong><span class="tabular">${esc(d.scheduled_time)}</span></div>
+                        <span class="badge ${d.status === "taken" ? "badge-success" : "badge-outline"}">${d.status === "taken" ? "Taken" : "Skipped"}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `<p class="supporting-copy">No doses have been recorded yet.</p>`}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderPrescriptions(prescriptions) {
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">DOCUMENT INTAKE</p><h1>Prescriptions</h1><p class="page-description">Keep a local copy of prescription images or PDFs on this device.</p></div></div>
+            <div class="content-grid">
+              <section class="surface">
+                <div class="section-heading"><div><p class="eyebrow">LOCAL UPLOAD</p><h2>Add a prescription</h2></div><span class="badge badge-outline">Max 5 MB</span></div>
+                <form id="prescription-form" class="form-stack">
+                  <label class="upload-zone">
+                    ${iconSvg("upload", 24)}
+                    <strong>${selectedFile ? esc(selectedFile.name) : "Choose a prescription file"}</strong>
+                    <span>PNG, JPG, JPEG, or PDF</span>
+                    <input id="rx-file-input" type="file" accept=".png,.jpg,.jpeg,.pdf" />
+                  </label>
+                  <button class="btn" type="submit" ${!selectedFile ? "disabled" : ""}>${iconSvg("upload", 16)} Save local copy</button>
+                </form>
+              </section>
+              <section class="surface">
+                <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Saved files</h2></div><span class="badge tabular">${prescriptions.length}</span></div>
+                ${prescriptions.length ? `
+                  <div class="list-rows">
+                    ${prescriptions.map((item) => {
+                      const ext = String(item.original_name || "").split(".").pop().toLowerCase();
+                      const isImage = ["png", "jpg", "jpeg"].includes(ext);
+                      const thumbUrl = prescriptionLinks[item.id];
+                      return `
+                        <article class="list-row">
+                          ${isImage && thumbUrl
+                            ? `<img class="rx-thumb" src="${esc(thumbUrl)}" alt="${esc(item.original_name)}" />`
+                            : `<span class="row-symbol">${iconSvg("file", 17)}</span>`}
+                          <div class="row-main">
+                            <strong>${esc(item.original_name)}</strong>
+                            <span>${new Date(item.uploaded_at).toLocaleDateString()}</span>
+                            ${thumbUrl
+                              ? `<a class="btn-link" href="${esc(thumbUrl)}" target="_blank" rel="noreferrer">Open original file</a>`
+                              : `<button class="btn-link" type="button" data-open-rx="${esc(item.id)}" data-rx-path="${esc(item.storage_path)}">Open original file</button>`}
+                          </div>
+                          <button class="btn btn-ghost" type="button" data-del-rx="${esc(item.id)}" data-rx-path="${esc(item.storage_path)}" title="Delete file">${iconSvg("trash", 16)}</button>
+                        </article>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : `<div class="empty-state"><strong>No files uploaded</strong><p>Prescription files you save will appear here.</p></div>`}
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRefill(medicines) {
+        const low = medicines.filter((m) => m.active && m.stock <= m.refill_threshold);
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">STOCK MONITOR</p><h1>Refill watch</h1><p class="page-description">Review medicines at or below your saved stock threshold.</p></div></div>
+            <section class="surface">
+              <div class="section-heading">
+                <div><p class="eyebrow">REFILL ATTENTION</p><h2>Stock needing review</h2></div>
+                <span class="badge tabular ${low.length ? "badge-destructive" : "badge-success"}">${low.length} items</span>
+              </div>
+              ${low.length ? `
+                <div class="list-rows">
+                  ${low.map((m) => `
+                    <div class="list-row">
+                      <span class="row-symbol is-alert">${iconSvg("alert", 17)}</span>
+                      <div class="row-main"><strong>${esc(m.name)}</strong><span class="tabular">${m.stock} remaining · alert at ${m.refill_threshold}</span></div>
+                      <button class="btn btn-outline btn-sm" data-nav="medicines">Update stock</button>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : `<div class="empty-state"><strong>No low-stock items</strong><p>Saved medicine stock is above its refill threshold.</p></div>`}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderFamily(medicines, doses) {
+        const activeMeds = medicines.filter((m) => m.active);
+        const medById = new Map(medicines.map((m) => [m.id, m]));
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">PERSONAL OVERVIEW</p><h1>Family view</h1><p class="page-description">A concise view of active medicines and recent dose records.</p></div></div>
+            <div class="notice-band">${iconSvg("shield", 18)}<div><strong>Local device only</strong><p>Records stay on this device behind your password lock.</p></div></div>
+            <section class="surface">
+              <div class="section-heading"><div><p class="eyebrow">CURRENT ROUTINE</p><h2>Active medicines</h2></div></div>
+              ${activeMeds.length ? `<div class="list-rows">${activeMeds.map((m) => `<div class="list-row"><span class="row-symbol">${iconSvg("pill", 17)}</span><div class="row-main"><strong>${esc(m.name)}</strong><span>${esc(m.dosage)} · ${esc(m.frequency)} · ${esc(m.times)}</span></div><span class="badge tabular">${m.stock} left</span></div>`).join("")}</div>` : `<div class="empty-state"><strong>No active medicines</strong><p>Add medicines to see them here.</p></div>`}
+            </section>
+            <section class="surface">
+              <div class="section-heading"><div><p class="eyebrow">RECENT RECORDS</p><h2>Dose activity</h2></div></div>
+              ${doses.length ? `<div class="list-rows">${doses.slice(0, 20).map((d) => `<div class="list-row"><span class="row-symbol ${d.status === "taken" ? "is-taken" : "is-skipped"}">${iconSvg(d.status === "taken" ? "check" : "clock", 17)}</span><div class="row-main"><strong>${esc((medById.get(d.medicine_id) || {}).name || "Medicine")}</strong><span class="tabular">${esc(d.scheduled_time)}</span></div><span class="badge ${d.status === "taken" ? "badge-success" : "badge-outline"}">${d.status === "taken" ? "Taken" : "Skipped"}</span></div>`).join("")}</div>` : `<p class="supporting-copy">No dose activity yet.</p>`}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderReports(doses) {
+        const total = doses.length;
+        const taken = doses.filter((d) => d.status === "taken").length;
+        const skipped = doses.filter((d) => d.status === "skipped").length;
+        const pct = total ? Math.round((taken / total) * 100) : 0;
+        const grouped = new Map();
+        for (const d of doses.slice(0, 30)) {
+          const day = String(d.scheduled_time).slice(0, 10);
+          const cur = grouped.get(day) || { taken: 0, skipped: 0 };
+          cur[d.status === "taken" ? "taken" : "skipped"] += 1;
+          grouped.set(day, cur);
+        }
+
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">PERSONAL RECORDS</p><h1>Reports</h1><p class="page-description">A summary of dose records you entered in Medicare+.</p></div></div>
+            <div class="stat-grid">
+              <article class="stat-tile"><div class="stat-top"><p class="stat-label">RECORDED DOSES</p><span class="stat-icon">${iconSvg("chart", 17)}</span></div><strong>${total}</strong><p class="stat-note">All saved entries</p></article>
+              <article class="stat-tile"><div class="stat-top"><p class="stat-label">MARKED TAKEN</p><span class="stat-icon tone-teal">${iconSvg("check", 17)}</span></div><strong>${taken}</strong><p class="stat-note">Recorded as taken</p></article>
+              <article class="stat-tile"><div class="stat-top"><p class="stat-label">MARKED SKIPPED</p><span class="stat-icon tone-amber">${iconSvg("clock", 17)}</span></div><strong>${skipped}</strong><p class="stat-note">Recorded as skipped</p></article>
+              <article class="stat-tile"><div class="stat-top"><p class="stat-label">TAKEN SHARE</p><span class="stat-icon tone-slate">${iconSvg("award", 17)}</span></div><strong>${pct}%</strong><p class="stat-note">Of saved entries</p></article>
+            </div>
+            <section class="surface">
+              <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Dose records by day</h2></div></div>
+              ${grouped.size ? `
+                <div class="list-rows">
+                  ${Array.from(grouped.entries()).map(([day, c]) => `
+                    <div class="list-row">
+                      <div class="row-main"><strong>${new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</strong><span class="tabular">${c.taken} taken · ${c.skipped} skipped</span></div>
+                      <progress class="report-progress" max="${c.taken + c.skipped || 1}" value="${c.taken}"></progress>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : `<div class="empty-state"><strong>No dose records yet</strong><p>Log a dose to begin building your personal report.</p></div>`}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderSettings(profile) {
+        return `
+          <div class="page-stack">
+            <div class="page-intro"><div><p class="eyebrow">APP PREFERENCES</p><h1>Settings</h1><p class="page-description">Manage your profile, language preference, password lock, and publisher details.</p></div></div>
+            <div class="content-grid">
+              <section class="surface">
+                <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Profile &amp; language</h2></div></div>
+                <div class="profile-summary">
+                  <span class="account-avatar">${esc(profile.name.charAt(0).toUpperCase())}</span>
+                  <div><strong>${esc(profile.name)}</strong><span>Password protected on this device</span></div>
+                </div>
+                <form id="settings-profile-form" class="form-stack">
+                  <label class="field-label">Display name<input id="set-name" class="input" value="${esc(profile.name)}" placeholder="Member" /></label>
+                  <label class="field-label">Preferred language
+                    <select id="set-language" class="select">
+                      <option value="en" ${profile.language === "en" ? "selected" : ""}>English</option>
+                      <option value="hi" ${profile.language === "hi" ? "selected" : ""}>Hindi</option>
+                      <option value="ml" ${profile.language === "ml" ? "selected" : ""}>Malayalam</option>
+                    </select>
+                  </label>
+                  <button class="btn" type="submit">Save preferences</button>
+                </form>
+              </section>
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">SECURITY</p><h2>Password lock</h2></div>
+                  <button class="btn btn-outline btn-sm" type="button" id="settings-lock-btn">${iconSvg("lock", 14)} Lock now</button>
+                </div>
+                <p class="supporting-copy">No email or external sign-in is used. Change your unlock password below.</p>
+                <form id="settings-pw-form" class="form-stack">
+                  <label class="field-label">Current password<input id="pw-current" class="input" type="password" autocomplete="current-password" required /></label>
+                  <label class="field-label">New password<input id="pw-new" class="input" type="password" autocomplete="new-password" minlength="4" placeholder="At least 4 characters" required /></label>
+                  <label class="field-label">Confirm new password<input id="pw-confirm" class="input" type="password" autocomplete="new-password" minlength="4" required /></label>
+                  <button class="btn" type="submit">${iconSvg("key", 15)} Update password</button>
+                </form>
+              </section>
+            </div>
+            <div class="notice-band">
+              ${iconSvg("award", 18)}
+              <div>
+                <strong>Published by ${esc(PUBLISHER_NAME)}</strong>
+                <p>Medicare+ Personal Medication Organizer. Designed for calm daily routine tracking and private local record keeping.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderApp() {
+        const profile = getProfile();
+        const medicines = getMedicines();
+        const doses = getDoses();
+        const prescriptions = getPrescriptions();
+        const dateLabel = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+
+        let content = "";
+        if (currentRoute === "dashboard") content = renderDashboard(profile, medicines, doses, prescriptions);
+        else if (currentRoute === "medicines") content = renderMedicines(medicines);
+        else if (currentRoute === "reminders") content = renderReminders(medicines, doses);
+        else if (currentRoute === "prescriptions") content = renderPrescriptions(prescriptions);
+        else if (currentRoute === "refill") content = renderRefill(medicines);
+        else if (currentRoute === "family") content = renderFamily(medicines, doses);
+        else if (currentRoute === "reports") content = renderReports(doses);
+        else content = renderSettings(profile);
+
+        return `
+          <div class="app-shell">
+            <aside class="sidebar">
+              <div class="sidebar-topline">
+                <div class="brand-lockup">
+                  <span class="brand-symbol">${iconSvg("heart", 21)}</span>
+                  <span class="brand-name">Medicare<span>+</span></span>
+                </div>
+                <button class="btn btn-ghost mobile-lock" id="mobile-lock-btn" type="button" aria-label="Lock app" title="Lock app">${iconSvg("lock", 17)}</button>
+              </div>
+              <nav class="app-navigation" aria-label="Main navigation">
+                ${NAV_ITEMS.map((item) => `
+                  <button type="button" class="nav-link ${currentRoute === item.id ? "is-active" : ""}" data-nav="${item.id}">
+                    ${iconSvg(item.icon, 17)}
+                    <span>${item.label}</span>
+                  </button>
+                `).join("")}
+              </nav>
+              <div class="sidebar-bottom">
+                <div class="publisher-pill">
+                  <span>Published by</span>
+                  <strong>${esc(PUBLISHER_NAME)}</strong>
+                </div>
+                <div class="sidebar-account">
+                  <span class="account-avatar">${esc(profile.name.charAt(0).toUpperCase())}</span>
+                  <span class="account-copy"><strong>${esc(profile.name)}</strong><small>Password protected</small></span>
+                  <button class="btn btn-ghost" id="sidebar-lock-btn" type="button" aria-label="Lock app" title="Lock app">${iconSvg("lock", 17)}</button>
+                </div>
+              </div>
+            </aside>
+            <main class="main-area">
+              <header class="app-topbar">
+                <div><p class="eyebrow">YOUR HEALTH, ORGANIZED</p><p class="topbar-date">${esc(dateLabel)}</p></div>
+                <div class="topbar-right">
+                  <div class="account-summary"><span class="account-avatar">${esc(profile.name.charAt(0).toUpperCase())}</span><span>${esc(profile.name)}</span></div>
+                </div>
+              </header>
+              ${content}
+              <footer class="app-footer">
+                <span>Personal organization only. Confirm medicine names and instructions with a qualified healthcare professional.</span>
+                <span class="footer-publisher">Published by ${esc(PUBLISHER_NAME)}</span>
+              </footer>
+            </main>
+          </div>
+        `;
+      }
+
+      function lockNow() {
+        sessionStorage.removeItem(STORAGE_KEYS.unlocked);
+        authError = "";
+        authInfo = "";
+        render();
+      }
+
+      function bindAuthEvents() {
+        const toggleBtn = document.getElementById("toggle-pw");
+        if (toggleBtn) {
+          toggleBtn.onclick = () => {
+            showAuthPassword = !showAuthPassword;
+            render();
+          };
+        }
+
+        const openReset = document.getElementById("open-reset-btn");
+        if (openReset) openReset.onclick = () => { showResetConfirm = true; render(); };
+        const cancelReset = document.getElementById("cancel-reset-btn");
+        if (cancelReset) cancelReset.onclick = () => { showResetConfirm = false; render(); };
+        const confirmReset = document.getElementById("confirm-reset-btn");
+        if (confirmReset) {
+          confirmReset.onclick = () => {
+            Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+            sessionStorage.removeItem(STORAGE_KEYS.unlocked);
+            try { indexedDB.deleteDatabase(DB_NAME); } catch {}
+            showResetConfirm = false;
+            authError = "";
+            authInfo = "App lock and local records were cleared. Set a new password below.";
+            render();
+          };
+        }
+
+        const form = document.getElementById("auth-form");
+        if (form) {
+          form.onsubmit = async (e) => {
+            e.preventDefault();
+            authError = "";
+            authInfo = "";
+            const pw = document.getElementById("auth-password").value;
+            if (!hasPasswordConfigured()) {
+              const nameVal = (document.getElementById("auth-name") || {}).value || "";
+              const confirmVal = (document.getElementById("auth-confirm") || {}).value || "";
+              if (pw.length < MIN_PASSWORD_LEN) {
+                authError = `Choose a password with at least ${MIN_PASSWORD_LEN} characters.`;
+                render();
+                return;
+              }
+              if (pw !== confirmVal) {
+                authError = "Passwords did not match.";
+                render();
+                return;
+              }
+              const salt = makeSalt();
+              const hash = await hashSecret(pw, salt);
+              writeJson(STORAGE_KEYS.password, { salt, hash, updatedAt: new Date().toISOString() });
+              writeJson(STORAGE_KEYS.profile, { id: "local-member", name: nameVal.trim() || "Member", language: "en" });
+              sessionStorage.setItem(STORAGE_KEYS.unlocked, "1");
+              currentRoute = "dashboard";
+              render();
+            } else {
+              const cfg = readJson(STORAGE_KEYS.password, null);
+              const candidate = cfg ? await hashSecret(pw, cfg.salt) : "";
+              if (!cfg || candidate !== cfg.hash) {
+                authError = "Incorrect password. Please try again.";
+                render();
+                return;
+              }
+              sessionStorage.setItem(STORAGE_KEYS.unlocked, "1");
+              currentRoute = "dashboard";
+              void preloadPrescriptionThumbnails();
+              render();
+            }
+          };
+        }
+      }
+
+      function bindAppEvents() {
+        document.querySelectorAll("[data-nav]").forEach((el) => {
+          el.onclick = () => {
+            currentRoute = el.getAttribute("data-nav");
+            if (currentRoute === "prescriptions") void preloadPrescriptionThumbnails();
+            render();
+          };
+        });
+
+        [document.getElementById("sidebar-lock-btn"), document.getElementById("mobile-lock-btn"), document.getElementById("settings-lock-btn")].forEach((b) => {
+          if (b) b.onclick = lockNow;
+        });
+
+        const addMedForm = document.getElementById("add-medicine-form");
+        if (addMedForm) {
+          addMedForm.onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById("med-name").value.trim();
+            const dosage = document.getElementById("med-dosage").value.trim();
+            const frequency = document.getElementById("med-frequency").value;
+            const times = normalizeTimes(document.getElementById("med-times").value);
+            const stock = Number(document.getElementById("med-stock").value);
+            const threshold = Number(document.getElementById("med-threshold").value);
+            const instructions = document.getElementById("med-notes").value.trim();
+            if (!name || !dosage || !times) {
+              showToast("Enter a name, dosage, and valid 24-hour reminder times.", "error");
+              return;
+            }
+            if (!Number.isInteger(stock) || stock < 0 || !Number.isInteger(threshold) || threshold < 0) {
+              showToast("Stock and refill threshold must be whole numbers of zero or more.", "error");
+              return;
+            }
+            const meds = getMedicines();
+            meds.unshift({
+              id: genId(),
+              user_id: getProfile().id,
+              name,
+              dosage,
+              frequency,
+              times,
+              stock,
+              refill_threshold: threshold,
+              instructions,
+              active: true,
+              created_at: new Date().toISOString(),
+            });
+            writeJson(STORAGE_KEYS.medicines, meds);
+            showToast("Medicine added.", "success");
+            render();
+          };
+        }
+
+        document.querySelectorAll("[data-stock-form]").forEach((form) => {
+          form.onsubmit = (e) => {
+            e.preventDefault();
+            const id = form.getAttribute("data-stock-form");
+            const val = Number(form.querySelector("input").value);
+            if (!Number.isInteger(val) || val < 0) {
+              showToast("Enter a whole number of zero or more.", "error");
+              return;
+            }
+            const meds = getMedicines().map((m) => (m.id === id ? { ...m, stock: val } : m));
+            writeJson(STORAGE_KEYS.medicines, meds);
+            showToast("Stock updated.", "success");
+            render();
+          };
+        });
+
+        document.querySelectorAll("[data-delete-med]").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.getAttribute("data-delete-med");
+            const meds = getMedicines();
+            const target = meds.find((m) => m.id === id);
+            if (!target || !confirm(`Remove ${target.name} and its dose history?`)) return;
+            writeJson(STORAGE_KEYS.medicines, meds.filter((m) => m.id !== id));
+            writeJson(STORAGE_KEYS.doses, getDoses().filter((d) => d.medicine_id !== id));
+            showToast("Medicine removed.", "success");
+            render();
+          };
+        });
+
+        const notifBtn = document.getElementById("enable-notif-btn");
+        if (notifBtn) {
+          notifBtn.onclick = async () => {
+            if (!("Notification" in window)) {
+              showToast("This browser does not support notifications.", "error");
+              return;
+            }
+            const perm = await Notification.requestPermission();
+            notificationsEnabled = perm === "granted";
+            if (notificationsEnabled) {
+              startReminderPolling();
+              showToast("Reminders enabled while this page stays open.", "success");
+            } else {
+              showToast("Notifications were not enabled.", "error");
+            }
+            render();
+          };
+        }
+
+        document.querySelectorAll("[data-dose-med]").forEach((btn) => {
+          btn.onclick = () => {
+            const medId = btn.getAttribute("data-dose-med");
+            const time = btn.getAttribute("data-dose-time");
+            const status = btn.getAttribute("data-dose-status");
+            const meds = getMedicines().map((m) => {
+              if (m.id !== medId) return m;
+              const nextStock = status === "taken" && m.stock > 0 ? m.stock - 1 : m.stock;
+              return { ...m, stock: nextStock };
+            });
+            writeJson(STORAGE_KEYS.medicines, meds);
+            const doses = getDoses();
+            doses.unshift({
+              id: genId(),
+              user_id: getProfile().id,
+              medicine_id: medId,
+              status,
+              scheduled_time: `${localDateKey(new Date())} ${time}`,
+              logged_at: new Date().toISOString(),
+            });
+            writeJson(STORAGE_KEYS.doses, doses);
+            showToast(status === "taken" ? "Dose marked as taken." : "Dose marked as skipped.", "success");
+            render();
+          };
+        });
+
+        const fileInput = document.getElementById("rx-file-input");
+        if (fileInput) {
+          fileInput.onchange = () => {
+            selectedFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+            render();
+          };
+        }
+
+        const rxForm = document.getElementById("prescription-form");
+        if (rxForm) {
+          rxForm.onsubmit = async (e) => {
+            e.preventDefault();
+            if (!selectedFile) return;
+            const ext = selectedFile.name.split(".").pop().toLowerCase();
+            if (selectedFile.size <= 0 || selectedFile.size > MAX_FILE_BYTES || !ALLOWED_EXTS.includes(ext)) {
+              showToast("Choose a PNG, JPG, JPEG, or PDF file up to 5 MB.", "error");
+              return;
+            }
+            const id = genId();
+            const path = `local/${id}.${ext}`;
+            const blob = new Blob([await selectedFile.arrayBuffer()], { type: selectedFile.type || "application/octet-stream" });
+            await saveBlob(path, blob);
+            if (["png", "jpg", "jpeg"].includes(ext)) {
+              prescriptionLinks[id] = URL.createObjectURL(blob);
+            }
+            const list = getPrescriptions();
+            list.unshift({
+              id,
+              original_name: selectedFile.name,
+              storage_path: path,
+              uploaded_at: new Date().toISOString(),
+            });
+            writeJson(STORAGE_KEYS.prescriptions, list);
+            selectedFile = null;
+            showToast("Prescription file saved locally.", "success");
+            render();
+          };
+        }
+
+        document.querySelectorAll("[data-open-rx]").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-open-rx");
+            const path = btn.getAttribute("data-rx-path");
+            try {
+              const blob = await loadBlob(path);
+              if (!blob) throw new Error("Missing file");
+              prescriptionLinks[id] = URL.createObjectURL(blob);
+              render();
+            } catch {
+              showToast("The original file could not be opened.", "error");
+            }
+          };
+        });
+
+        document.querySelectorAll("[data-del-rx]").forEach((btn) => {
+          btn.onclick = async () => {
+            if (!confirm("Delete this prescription file?")) return;
+            const id = btn.getAttribute("data-del-rx");
+            const path = btn.getAttribute("data-rx-path");
+            await removeBlob(path).catch(() => {});
+            delete prescriptionLinks[id];
+            writeJson(STORAGE_KEYS.prescriptions, getPrescriptions().filter((r) => r.id !== id));
+            showToast("Prescription removed.", "success");
+            render();
+          };
+        });
+
+        const setProfileForm = document.getElementById("settings-profile-form");
+        if (setProfileForm) {
+          setProfileForm.onsubmit = (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById("set-name").value.trim() || "Member";
+            const langVal = document.getElementById("set-language").value;
+            writeJson(STORAGE_KEYS.profile, { id: "local-member", name: nameVal, language: langVal });
+            showToast("Preferences saved.", "success");
+            render();
+          };
+        }
+
+        const setPwForm = document.getElementById("settings-pw-form");
+        if (setPwForm) {
+          setPwForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const cur = document.getElementById("pw-current").value;
+            const nextPw = document.getElementById("pw-new").value;
+            const conf = document.getElementById("pw-confirm").value;
+            if (nextPw.length < MIN_PASSWORD_LEN) {
+              showToast(`Choose a new password with at least ${MIN_PASSWORD_LEN} characters.`, "error");
+              return;
+            }
+            if (nextPw !== conf) {
+              showToast("New passwords did not match.", "error");
+              return;
+            }
+            const cfg = readJson(STORAGE_KEYS.password, null);
+            const curHash = cfg ? await hashSecret(cur, cfg.salt) : "";
+            if (!cfg || curHash !== cfg.hash) {
+              showToast("Current password did not match.", "error");
+              return;
+            }
+            const newSalt = makeSalt();
+            const newHash = await hashSecret(nextPw, newSalt);
+            writeJson(STORAGE_KEYS.password, { salt: newSalt, hash: newHash, updatedAt: new Date().toISOString() });
+            showToast("Access password updated.", "success");
+            render();
+          };
+        }
+      }
+
+      function render() {
+        const root = document.getElementById("root");
+        if (!isUnlocked()) {
+          root.innerHTML = renderAuth();
+          bindAuthEvents();
+        } else {
+          root.innerHTML = renderApp();
+          bindAppEvents();
+        }
+      }
+
+      startReminderPolling();
+      if (isUnlocked()) void preloadPrescriptionThumbnails();
+      render();
+    })();
+  </script>
+</body>
+</html>
