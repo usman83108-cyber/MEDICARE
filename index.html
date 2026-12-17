@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Medicare+ | Personal medication organizer — Mohammed Usman, Chirag GV, Karthik GV &amp; Prabhanjan SV</title>
+  <title>Medicare+ | Personal medication organizer — Mohammed Usman, Karan HG, Mohith K, Poorvi KM, Kannika BR, Pranav N</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
@@ -662,6 +662,112 @@
 
     .report-progress { width: min(160px, 36%); height: 8px; accent-color: var(--primary); }
 
+    /* Hardware Box & Empty-Box Dual Alarm */
+    .alarm-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #b42318 0%, #d93829 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(180, 35, 24, 0.28);
+      animation: alarmPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes alarmPulse {
+      0%, 100% { box-shadow: 0 12px 28px rgba(180, 35, 24, 0.28); }
+      50% { box-shadow: 0 12px 34px rgba(217, 56, 41, 0.52); }
+    }
+    .alarm-banner-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .alarm-banner-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .alarm-banner-info strong { display: block; font-size: 15px; font-family: var(--font-display); }
+    .alarm-banner-info span { display: block; font-size: 12px; opacity: 0.92; margin-top: 2px; }
+    .alarm-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .hw-status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .hw-status-chip.is-connected {
+      border-color: rgba(14, 107, 94, 0.32);
+      background: var(--success-bg);
+      color: var(--success-fg);
+    }
+    .hw-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .hw-status-chip.is-connected .hw-dot { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+
+    .hw-actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .serial-console {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0b1624;
+      color: #cfe4f5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .serial-line { white-space: pre-wrap; word-break: break-word; }
+    .serial-line.is-tx { color: #6ee7b7; }
+    .serial-line.is-rx { color: #7dd3fc; }
+    .serial-line.is-alert { color: #fca5a5; font-weight: 700; }
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .pin-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .pin-card strong { display: block; font-size: 12px; color: var(--foreground); }
+    .pin-card span { color: var(--muted-foreground); font-size: 11px; }
+    .code-preview {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b1624;
+      color: #dbeafe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      max-height: 230px;
+      overflow: auto;
+    }
+
     .toast-region {
       position: fixed;
       top: 18px;
@@ -718,7 +824,7 @@
 
   <script>
     (function () {
-      const PUBLISHER_NAME = "Mohammed Usman, Chirag GV, Karthik GV & Prabhanjan SV";
+      const PUBLISHER_NAME = "Mohammed Usman, Karan HG, Mohith K, Poorvi KM, Kannika BR, Pranav N";
       const STORAGE_KEYS = {
         password: "medicareplus_password_config_v1",
         profile: "medicareplus_profile_v1",
@@ -737,6 +843,7 @@
         { id: "dashboard", label: "Overview", icon: "grid" },
         { id: "medicines", label: "Medicines", icon: "pill" },
         { id: "reminders", label: "Reminders", icon: "bell" },
+        { id: "hardware", label: "Hardware Box", icon: "cpu" },
         { id: "prescriptions", label: "Prescriptions", icon: "file" },
         { id: "refill", label: "Refill watch", icon: "refresh" },
         { id: "family", label: "Family view", icon: "users" },
@@ -753,6 +860,112 @@
       let prescriptionLinks = {};
       let notificationsEnabled = false;
       let reminderTimer = null;
+
+      // ESP32 (4MB) USB Type-C & Dual Empty-Box Alarm State
+      const hwState = {
+        connected: false,
+        connecting: false,
+        transport: "none", // "serial" | "webusb" | "none"
+        boardInfo: "ESP32 (4MB Flash)",
+        boxEmpty: false,
+        hardwareAlarmActive: false,
+        lastSyncTime: "—",
+        logs: [],
+      };
+      const alarmState = {
+        active: false,
+        reason: "",
+        source: "",
+        audioTimer: null,
+        audioCtx: null,
+      };
+      let serialPort = null;
+      let serialReader = null;
+      let serialWriter = null;
+      let usbDevice = null;
+      let usbInEndpoint = null;
+      let usbOutEndpoint = null;
+      let usbReadLoopActive = false;
+
+      const ESP32_FIRMWARE_INO = `/*
+ * Medicare+ Smart Medicine Reminder Box — ESP32 (4MB Flash)
+ * Creators: Mohammed Usman, Karan HG, Mohith K, Poorvi KM, Kannika BR, Pranav N
+ * Connect via USB Type-C (115200 baud) to Laptop (Web Serial) or Android (WebUSB)
+ */
+#include <Arduino.h>
+#include <Preferences.h>
+
+constexpr int SENSOR_PIN     = 34; // IR / Reed / Limit sensor
+constexpr int BUZZER_PIN     = 25; // Piezo / Active buzzer
+constexpr int LED_ALARM_PIN  = 2;  // Onboard LED
+constexpr int ACK_BUTTON_PIN = 13; // Silence / Dose button (to GND)
+constexpr bool EMPTY_WHEN_HIGH = true;
+
+Preferences prefs;
+bool boxEmpty = false, lastRawEmpty = false, alarmActive = false, alarmToneOn = false, lastBtn = HIGH;
+unsigned long lastDebounce = 0, lastAlarmToggle = 0, lastBtnTime = 0, lastHeartbeat = 0;
+String rxBuffer, savedNextReminder = "08:00";
+
+bool readSensorEmpty() { return EMPTY_WHEN_HIGH ? (digitalRead(SENSOR_PIN) == HIGH) : (digitalRead(SENSOR_PIN) == LOW); }
+
+void sendJsonEvent(const String& evt, const String& extra = "") {
+  Serial.print("{\\"event\\":\\"" + evt + "\\",\\"board\\":\\"ESP32-4MB\\",\\"empty\\":" + String(boxEmpty ? "true" : "false") + ",\\"alarm\\":" + String(alarmActive ? "true" : "false"));
+  if (extra.length()) Serial.print("," + extra);
+  Serial.println("}");
+}
+
+void stopHardwareAlarm() { alarmActive = false; alarmToneOn = false; noTone(BUZZER_PIN); digitalWrite(BUZZER_PIN, LOW); digitalWrite(LED_ALARM_PIN, LOW); }
+void startHardwareAlarm(const String& reason) { alarmActive = true; prefs.putString("last_reason", reason); lastAlarmToggle = millis(); }
+
+void handleCommand(String line) {
+  line.trim();
+  if (!line.length()) return;
+  if (line.indexOf("PING") >= 0) { sendJsonEvent("hello", "\\"next_time\\":\\"" + savedNextReminder + "\\""); }
+  else if (line.indexOf("STOP_ALARM") >= 0) { stopHardwareAlarm(); sendJsonEvent("ack", "\\"cmd\\":\\"STOP_ALARM\\""); }
+  else if (line.indexOf("ALARM") >= 0) { startHardwareAlarm("box_empty"); sendJsonEvent("ack", "\\"cmd\\":\\"ALARM\\""); }
+  else if (line.indexOf("SYNC_STATE") >= 0) { sendJsonEvent("ack", "\\"cmd\\":\\"SYNC_STATE\\""); }
+}
+
+void setup() {
+  Serial.begin(115200);
+  prefs.begin("medicareplus", false);
+  savedNextReminder = prefs.getString("next_time", "08:00");
+  pinMode(SENSOR_PIN, INPUT); pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(LED_ALARM_PIN, OUTPUT); pinMode(ACK_BUTTON_PIN, INPUT_PULLUP);
+  stopHardwareAlarm();
+  boxEmpty = lastRawEmpty = readSensorEmpty();
+  if (boxEmpty) startHardwareAlarm("box_empty");
+  sendJsonEvent("hello", "\\"next_time\\":\\"" + savedNextReminder + "\\"");
+}
+
+void loop() {
+  unsigned long now = millis();
+  while (Serial.available()) {
+    char c = (char)Serial.read();
+    if (c == '\\n') { handleCommand(rxBuffer); rxBuffer = ""; }
+    else if (c != '\\r' && rxBuffer.length() < 512) rxBuffer += c;
+  }
+  bool raw = readSensorEmpty();
+  if (raw != lastRawEmpty) { lastDebounce = now; lastRawEmpty = raw; }
+  if (now - lastDebounce >= 150 && raw != boxEmpty) {
+    boxEmpty = raw;
+    if (boxEmpty) { startHardwareAlarm("box_empty"); sendJsonEvent("box_empty"); }
+    else { stopHardwareAlarm(); sendJsonEvent("box_refilled"); }
+  }
+  bool btn = digitalRead(ACK_BUTTON_PIN);
+  if (btn == LOW && lastBtn == HIGH && now - lastBtnTime > 250) {
+    lastBtnTime = now;
+    if (alarmActive) { stopHardwareAlarm(); sendJsonEvent("alarm_silenced"); }
+    else sendJsonEvent("dose_taken");
+  }
+  lastBtn = btn;
+  if (alarmActive && now - lastAlarmToggle >= 450) {
+    lastAlarmToggle = now; alarmToneOn = !alarmToneOn;
+    if (alarmToneOn) { tone(BUZZER_PIN, 2400); digitalWrite(LED_ALARM_PIN, HIGH); }
+    else { noTone(BUZZER_PIN); digitalWrite(LED_ALARM_PIN, LOW); }
+  }
+  if (now - lastHeartbeat >= 5000) { lastHeartbeat = now; sendJsonEvent("status"); }
+}`;
 
       function iconSvg(name, size) {
         const s = size || 17;
@@ -780,6 +993,12 @@
           case "upload": return `<svg ${attrs}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
           case "arrow": return `<svg ${attrs}><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
           case "award": return `<svg ${attrs}><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
+          case "cpu": return `<svg ${attrs}><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>`;
+          case "usb": return `<svg ${attrs}><circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5"/><path d="m21 3-3 1 2 2Z"/><path d="M9.26 7.68 5 12l2 5"/><path d="m10 14 5 2 3.5-3.5"/><path d="m18 12 1-1 1 1-1 1Z"/></svg>`;
+          case "volume": return `<svg ${attrs}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+          case "volumeOff": return `<svg ${attrs}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
+          case "download": return `<svg ${attrs}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+          case "copy": return `<svg ${attrs}><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
           default: return "";
         }
       }
@@ -975,9 +1194,365 @@
               new Notification(`Check your ${med.name} schedule`, {
                 body: `Saved reminder time: ${hhmm}. Follow your healthcare professional's instructions.`,
               });
+              if (hwState.connected) {
+                void sendEspCommand({ cmd: "REMINDER", medicine: med.name, time: hhmm });
+              }
             }
           }
         }, 30000);
+      }
+
+      // ---- ESP32 (4MB) USB Type-C Bridge & Dual Empty-Box Alarm ----
+      function appendHwLog(direction, text) {
+        const stamp = new Date().toLocaleTimeString([], { hour12: false });
+        hwState.logs.unshift({ stamp, direction, text });
+        if (hwState.logs.length > 60) hwState.logs.length = 60;
+      }
+
+      function playAlarmBeepOnce() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!alarmState.audioCtx) alarmState.audioCtx = new AudioCtx();
+          const ctx = alarmState.audioCtx;
+          if (ctx.state === "suspended") void ctx.resume();
+
+          const now = ctx.currentTime;
+          [880, 660].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.22 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.20);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.22);
+            osc.stop(now + idx * 0.22 + 0.21);
+          });
+        } catch {}
+      }
+
+      function startWebAlarmAudio() {
+        if (alarmState.audioTimer) return;
+        playAlarmBeepOnce();
+        alarmState.audioTimer = setInterval(playAlarmBeepOnce, 1500);
+      }
+
+      function stopWebAlarmAudio() {
+        if (alarmState.audioTimer) {
+          clearInterval(alarmState.audioTimer);
+          alarmState.audioTimer = null;
+        }
+      }
+
+      async function triggerDualEmptyAlarm(reason, source, syncToHardware) {
+        alarmState.active = true;
+        alarmState.reason = reason || "Medicine box is empty — refill needed.";
+        alarmState.source = source || "system";
+        hwState.boxEmpty = true;
+        hwState.hardwareAlarmActive = true;
+        startWebAlarmAudio();
+        appendHwLog("alert", `EMPTY BOX ALARM: ${alarmState.reason}`);
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          try {
+            new Notification("Medicare+ Alert: Medicine Box Empty", {
+              body: alarmState.reason,
+              tag: "medicareplus-empty-box",
+            });
+          } catch {}
+        }
+
+        if (syncToHardware !== false && hwState.connected) {
+          await sendEspCommand({ cmd: "ALARM", reason: "box_empty", message: alarmState.reason });
+        }
+        if (isUnlocked()) render();
+      }
+
+      async function silenceDualAlarm(sendStopToEsp) {
+        alarmState.active = false;
+        alarmState.reason = "";
+        hwState.hardwareAlarmActive = false;
+        stopWebAlarmAudio();
+        if (sendStopToEsp !== false && hwState.connected) {
+          await sendEspCommand({ cmd: "STOP_ALARM" });
+        }
+        appendHwLog("tx", "Alarm silenced on Web & ESP32.");
+        if (isUnlocked()) render();
+      }
+
+      async function sendEspCommand(payload) {
+        const line = (typeof payload === "string" ? payload : JSON.stringify(payload)) + "\n";
+        appendHwLog("tx", line.trim());
+        if (!hwState.connected) {
+          if (currentRoute === "hardware" && isUnlocked()) render();
+          return false;
+        }
+        try {
+          const bytes = new TextEncoder().encode(line);
+          if (hwState.transport === "serial" && serialWriter) {
+            await serialWriter.write(bytes);
+          } else if (hwState.transport === "webusb" && usbDevice && usbOutEndpoint != null) {
+            await usbDevice.transferOut(usbOutEndpoint, bytes);
+          }
+          return true;
+        } catch (err) {
+          appendHwLog("alert", `USB write error: ${err && err.message ? err.message : "Disconnected"}`);
+          await disconnectEsp32Usb();
+          return false;
+        }
+      }
+
+      async function syncStateToEsp() {
+        const meds = getMedicines().filter((m) => m.active);
+        const lowCount = meds.filter((m) => m.stock <= m.refill_threshold).length;
+        const emptyCount = meds.filter((m) => m.stock === 0).length;
+        const firstTime = meds[0] ? String(meds[0].times || "08:00").split(",")[0].trim() : "08:00";
+        hwState.lastSyncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        await sendEspCommand({
+          cmd: "SYNC_STATE",
+          active_medicines: meds.length,
+          low_stock: lowCount,
+          empty_count: emptyCount,
+          next_time: firstTime || "08:00",
+        });
+      }
+
+      function handleEspLine(rawLine) {
+        const line = String(rawLine || "").trim();
+        if (!line) return;
+        appendHwLog("rx", line);
+
+        let data = null;
+        try { data = JSON.parse(line); } catch {}
+        if (!data || typeof data !== "object") {
+          if (line.toUpperCase().includes("EMPTY")) {
+            void triggerDualEmptyAlarm("ESP32 hardware box sensor detected empty compartment.", "esp32", false);
+          }
+          if (currentRoute === "hardware" && isUnlocked()) render();
+          return;
+        }
+
+        if (data.board) hwState.boardInfo = String(data.board);
+        if (typeof data.empty === "boolean") hwState.boxEmpty = data.empty;
+        if (typeof data.alarm === "boolean") hwState.hardwareAlarmActive = data.alarm;
+
+        if (data.event === "box_empty" || (data.event === "status" && data.empty === true && !alarmState.active)) {
+          void triggerDualEmptyAlarm("ESP32 hardware sensor detected an empty medicine box!", "esp32", false);
+          return;
+        }
+        if (data.event === "box_refilled") {
+          hwState.boxEmpty = false;
+          if (alarmState.active) void silenceDualAlarm(false);
+          showToast("ESP32 box refilled.", "success");
+        } else if (data.event === "alarm_silenced") {
+          void silenceDualAlarm(false);
+          showToast("Alarm silenced from ESP32 button.", "success");
+        } else if (data.event === "dose_taken") {
+          const activeMeds = getMedicines().filter((m) => m.active);
+          if (activeMeds.length > 0) {
+            const first = activeMeds[0];
+            const nextStock = first.stock > 0 ? first.stock - 1 : 0;
+            const updated = getMedicines().map((m) => (m.id === first.id ? { ...m, stock: nextStock } : m));
+            writeJson(STORAGE_KEYS.medicines, updated);
+            const doses = getDoses();
+            doses.unshift({
+              id: genId(),
+              user_id: getProfile().id,
+              medicine_id: first.id,
+              status: "taken",
+              scheduled_time: `${localDateKey(new Date())} ${new Date().toTimeString().slice(0, 5)}`,
+              logged_at: new Date().toISOString(),
+            });
+            writeJson(STORAGE_KEYS.doses, doses);
+            showToast(`Dose logged via ESP32 button for ${first.name}.`, "success");
+            if (nextStock === 0) {
+              void triggerDualEmptyAlarm(`${first.name} stock reached 0 after hardware button press!`, "web_and_esp32", true);
+              return;
+            }
+          }
+        }
+        if (isUnlocked()) render();
+      }
+
+      async function readSerialLoop() {
+        let buffer = "";
+        const decoder = new TextDecoder();
+        try {
+          while (serialPort && serialPort.readable && hwState.connected) {
+            serialReader = serialPort.readable.getReader();
+            try {
+              while (true) {
+                const { value, done } = await serialReader.read();
+                if (done) break;
+                if (value) {
+                  buffer += decoder.decode(value, { stream: true });
+                  let nl;
+                  while ((nl = buffer.indexOf("\n")) >= 0) {
+                    const line = buffer.slice(0, nl);
+                    buffer = buffer.slice(nl + 1);
+                    handleEspLine(line);
+                  }
+                }
+              }
+            } finally {
+              serialReader.releaseLock();
+              serialReader = null;
+            }
+          }
+        } catch (err) {
+          if (hwState.connected) {
+            appendHwLog("alert", `USB disconnected: ${err && err.message ? err.message : "Cable removed"}`);
+            await disconnectEsp32Usb();
+          }
+        }
+      }
+
+      async function configureWebUsbUart(device) {
+        // Common ESP32 USB-UART chips (CDC-ACM, Silicon Labs CP210x, WCH CH340)
+        const vid = device.vendorId;
+        if (vid === 0x10C4) {
+          // Silicon Labs CP210x: enable UART & set 115200 baud
+          await device.controlTransferOut({ requestType: "vendor", recipient: "interface", request: 0x00, value: 0x0001, index: 0 });
+          const baudBuf = new Uint8Array([0x00, 0xC2, 0x01, 0x00]); // 115200 LE
+          await device.controlTransferOut({ requestType: "vendor", recipient: "interface", request: 0x1E, value: 0, index: 0 }, baudBuf);
+        } else if (vid === 0x1A86) {
+          // WCH CH340: init + 115200 baud
+          await device.controlTransferOut({ requestType: "vendor", recipient: "device", request: 0xA1, value: 0, index: 0 });
+          await device.controlTransferOut({ requestType: "vendor", recipient: "device", request: 0x9A, value: 0x1312, index: 0xCC03 });
+        } else {
+          // CDC-ACM Line Coding: 115200 8N1 + DTR/RTS
+          const coding = new Uint8Array([0x00, 0xC2, 0x01, 0x00, 0x00, 0x00, 0x08]);
+          await device.controlTransferOut({ requestType: "class", recipient: "interface", request: 0x20, value: 0, index: 0 }, coding).catch(() => {});
+          await device.controlTransferOut({ requestType: "class", recipient: "interface", request: 0x22, value: 0x03, index: 0 }).catch(() => {});
+        }
+      }
+
+      async function readWebUsbLoop() {
+        let buffer = "";
+        const decoder = new TextDecoder();
+        usbReadLoopActive = true;
+        try {
+          while (usbReadLoopActive && usbDevice && usbInEndpoint != null && hwState.connected) {
+            const res = await usbDevice.transferIn(usbInEndpoint, 64);
+            if (res && res.data && res.data.byteLength > 0) {
+              buffer += decoder.decode(res.data, { stream: true });
+              let nl;
+              while ((nl = buffer.indexOf("\n")) >= 0) {
+                const line = buffer.slice(0, nl);
+                buffer = buffer.slice(nl + 1);
+                handleEspLine(line);
+              }
+            }
+          }
+        } catch (err) {
+          if (hwState.connected) {
+            appendHwLog("alert", `WebUSB OTG disconnected: ${err && err.message ? err.message : "Unplugged"}`);
+            await disconnectEsp32Usb();
+          }
+        }
+      }
+
+      async function connectEsp32Usb() {
+        if (hwState.connecting || hwState.connected) return;
+        hwState.connecting = true;
+        render();
+
+        try {
+          if ("serial" in navigator) {
+            serialPort = await navigator.serial.requestPort();
+            await serialPort.open({ baudRate: 115200 });
+            serialWriter = serialPort.writable ? serialPort.writable.getWriter() : null;
+            hwState.connected = true;
+            hwState.transport = "serial";
+            hwState.connecting = false;
+            appendHwLog("rx", "Connected to ESP32 via USB Type-C (Web Serial @ 115200 baud).");
+            showToast("ESP32 connected over USB Type-C!", "success");
+            void readSerialLoop();
+            await sendEspCommand({ cmd: "PING" });
+            await syncStateToEsp();
+            render();
+            return;
+          }
+
+          if ("usb" in navigator) {
+            usbDevice = await navigator.usb.requestDevice({
+              filters: [
+                { vendorId: 0x10C4 }, // CP2102 / CP2104
+                { vendorId: 0x1A86 }, // CH340 / CH9102
+                { vendorId: 0x0403 }, // FTDI
+                { vendorId: 0x303A }, // Espressif native USB
+                { classCode: 0x02 },  // CDC
+              ],
+            });
+            await usbDevice.open();
+            if (!usbDevice.configuration) await usbDevice.selectConfiguration(1);
+            let ifaceNum = 0;
+            let inEp = null;
+            let outEp = null;
+            for (const iface of usbDevice.configuration.interfaces) {
+              const alt = iface.alternates[0];
+              if (!alt) continue;
+              const eps = alt.endpoints || [];
+              const foundIn = eps.find((e) => e.direction === "in" && e.type === "bulk");
+              const foundOut = eps.find((e) => e.direction === "out" && e.type === "bulk");
+              if (foundIn && foundOut) {
+                ifaceNum = iface.interfaceNumber;
+                inEp = foundIn.endpointNumber;
+                outEp = foundOut.endpointNumber;
+                break;
+              }
+            }
+            if (inEp == null || outEp == null) throw new Error("No bulk UART endpoints found on USB device.");
+            await usbDevice.claimInterface(ifaceNum);
+            await configureWebUsbUart(usbDevice);
+            usbInEndpoint = inEp;
+            usbOutEndpoint = outEp;
+            hwState.connected = true;
+            hwState.transport = "webusb";
+            hwState.connecting = false;
+            appendHwLog("rx", "Connected to ESP32 via USB Type-C OTG (WebUSB @ 115200 baud).");
+            showToast("ESP32 connected via Android USB OTG!", "success");
+            void readWebUsbLoop();
+            await sendEspCommand({ cmd: "PING" });
+            await syncStateToEsp();
+            render();
+            return;
+          }
+
+          throw new Error("Open Medicare+ in Google Chrome or Microsoft Edge over HTTPS to use USB Type-C hardware connection.");
+        } catch (err) {
+          hwState.connecting = false;
+          if (err && err.name !== "NotFoundError") {
+            showToast(err.message || "Could not connect to ESP32 over USB Type-C.", "error");
+            appendHwLog("alert", err.message || "Connection failed.");
+          }
+          render();
+        }
+      }
+
+      async function disconnectEsp32Usb() {
+        usbReadLoopActive = false;
+        hwState.connected = false;
+        hwState.connecting = false;
+        hwState.transport = "none";
+        try {
+          if (serialReader) { await serialReader.cancel(); serialReader = null; }
+        } catch {}
+        try {
+          if (serialWriter) { serialWriter.releaseLock(); serialWriter = null; }
+        } catch {}
+        try {
+          if (serialPort) { await serialPort.close(); serialPort = null; }
+        } catch {}
+        try {
+          if (usbDevice) { await usbDevice.close(); usbDevice = null; }
+        } catch {}
+        usbInEndpoint = null;
+        usbOutEndpoint = null;
+        if (isUnlocked()) render();
       }
 
       function renderAuth() {
@@ -1426,6 +2001,96 @@
         `;
       }
 
+      function renderHardware(medicines) {
+        const supportsSerial = typeof navigator !== "undefined" && "serial" in navigator;
+        const supportsUsb = typeof navigator !== "undefined" && "usb" in navigator;
+        const emptyMeds = medicines.filter((m) => m.active && m.stock === 0);
+        return `
+          <div class="page-stack">
+            <div class="page-intro">
+              <div>
+                <p class="eyebrow">ESP32 (4MB FLASH) · USB TYPE-C LINK</p>
+                <h1>Medicine Box Hardware</h1>
+                <p class="page-description">Connect your ESP32 medicine reminder box via USB Type-C cable (Laptop or Android OTG) for simultaneous empty-box alarms.</p>
+              </div>
+              <div class="hw-actions-row">
+                ${hwState.connected
+                  ? `<button class="btn btn-destructive" type="button" id="hw-disconnect-btn">${iconSvg("usb", 16)} Disconnect ESP32</button>`
+                  : `<button class="btn" type="button" id="hw-connect-btn" ${hwState.connecting ? "disabled" : ""}>${iconSvg("usb", 16)} ${hwState.connecting ? "Connecting…" : "Connect ESP32 (USB Type-C)"}</button>`}
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">USB TYPE-C STATUS</p><span class="stat-icon ${hwState.connected ? "tone-teal" : "tone-slate"}">${iconSvg("usb", 17)}</span></div>
+                <strong>${hwState.connected ? "Connected" : "Offline"}</strong>
+                <p class="stat-note">${hwState.connected ? (hwState.transport === "webusb" ? "Android WebUSB OTG · 115200" : "Web Serial · 115200 baud") : (supportsSerial ? "Web Serial ready (Laptop)" : supportsUsb ? "WebUSB OTG ready (Mobile)" : "Use Chrome / Edge")}</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">HARDWARE BOARD</p><span class="stat-icon">${iconSvg("cpu", 17)}</span></div>
+                <strong>4 MB</strong>
+                <p class="stat-note">${esc(hwState.boardInfo)}</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">BOX SENSOR STATE</p><span class="stat-icon ${hwState.boxEmpty || emptyMeds.length ? "tone-amber" : "tone-teal"}">${iconSvg("alert", 17)}</span></div>
+                <strong>${hwState.boxEmpty ? "EMPTY" : emptyMeds.length ? `${emptyMeds.length} Empty` : "Loaded"}</strong>
+                <p class="stat-note">${hwState.boxEmpty ? "Sensor reports empty box" : "Waiting for sensor or stock 0"}</p>
+              </article>
+              <article class="stat-tile">
+                <div class="stat-top"><p class="stat-label">DUAL ALARM</p><span class="stat-icon ${alarmState.active ? "tone-amber" : "tone-slate"}">${iconSvg(alarmState.active ? "volume" : "volumeOff", 17)}</span></div>
+                <strong>${alarmState.active ? "RINGING" : "Idle"}</strong>
+                <p class="stat-note">Last sync: ${esc(hwState.lastSyncTime)}</p>
+              </article>
+            </div>
+
+            <div class="content-grid">
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">TWO-WAY ALARM &amp; SYNC</p><h2>Box controls &amp; USB console</h2></div>
+                  <span class="badge ${hwState.connected ? "badge-success" : "badge-outline"}">${hwState.connected ? "Live USB Link" : "Standby"}</span>
+                </div>
+                <p class="supporting-copy">When the box sensor trips (or web stock hits 0), both the web browser chime/notification and the ESP32 buzzer/LED trigger together.</p>
+                <div class="hw-actions-row">
+                  <button class="btn btn-destructive btn-sm" type="button" id="hw-trigger-alarm-btn">${iconSvg("volume", 15)} Trigger Empty Box Alarm (Both)</button>
+                  <button class="btn btn-outline btn-sm" type="button" id="hw-silence-alarm-btn">${iconSvg("volumeOff", 15)} Silence Alarm (Both)</button>
+                  <button class="btn btn-outline btn-sm" type="button" id="hw-sync-btn">${iconSvg("refresh", 15)} Sync Schedule to ESP32</button>
+                  <button class="btn btn-outline btn-sm" type="button" id="hw-enable-notif-btn">${iconSvg("bell", 15)} ${notificationsEnabled ? "Web Alerts Enabled" : "Enable Web Alerts"}</button>
+                </div>
+
+                <form id="hw-cmd-form" class="stock-edit" style="margin-top: 14px;">
+                  <input id="hw-cmd-input" class="input" style="flex: 1; text-align: left;" placeholder='Send command to ESP32 (e.g. PING, ALARM, STOP_ALARM)' />
+                  <button class="btn btn-sm" type="submit">Send</button>
+                </form>
+
+                <div class="serial-console" aria-label="USB Serial Monitor">
+                  ${hwState.logs.length
+                    ? hwState.logs.map((entry) => `<div class="serial-line is-${esc(entry.direction)}">[${esc(entry.stamp)}] ${entry.direction === "tx" ? "WEB → ESP32:" : entry.direction === "rx" ? "ESP32 → WEB:" : "ALERT:"} ${esc(entry.text)}</div>`).join("")
+                    : `<div class="serial-line">Plug in your ESP32 via USB Type-C cable and click "Connect ESP32 (USB Type-C)" — or click "Trigger Empty Box Alarm" to test the web + hardware alert loop.</div>`}
+                </div>
+              </section>
+
+              <section class="surface">
+                <div class="section-heading">
+                  <div><p class="eyebrow">4MB FLASH FIRMWARE</p><h2>ESP32 setup &amp; wiring</h2></div>
+                  <span class="badge">115200 baud</span>
+                </div>
+                <div class="pin-grid">
+                  <div class="pin-card"><strong>GPIO 34 · Box Sensor</strong><span>IR break-beam / reed / limit switch</span></div>
+                  <div class="pin-card"><strong>GPIO 25 · Buzzer</strong><span>Piezo / active alarm buzzer</span></div>
+                  <div class="pin-card"><strong>GPIO 2 · Alarm LED</strong><span>Onboard or external indicator LED</span></div>
+                  <div class="pin-card"><strong>GPIO 13 · Ack Button</strong><span>Silences alarm or logs dose (to GND)</span></div>
+                </div>
+                <div class="hw-actions-row">
+                  <button class="btn btn-sm" type="button" id="hw-download-ino-btn">${iconSvg("download", 15)} Download esp32_medicare_box.ino</button>
+                  <button class="btn btn-outline btn-sm" type="button" id="hw-copy-ino-btn">${iconSvg("copy", 15)} Copy Sketch</button>
+                </div>
+                <pre class="code-preview">${esc(ESP32_FIRMWARE_INO)}</pre>
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
       function renderSettings(profile) {
         return `
           <div class="page-stack">
@@ -1485,6 +2150,7 @@
         if (currentRoute === "dashboard") content = renderDashboard(profile, medicines, doses, prescriptions);
         else if (currentRoute === "medicines") content = renderMedicines(medicines);
         else if (currentRoute === "reminders") content = renderReminders(medicines, doses);
+        else if (currentRoute === "hardware") content = renderHardware(medicines);
         else if (currentRoute === "prescriptions") content = renderPrescriptions(prescriptions);
         else if (currentRoute === "refill") content = renderRefill(medicines);
         else if (currentRoute === "family") content = renderFamily(medicines, doses);
@@ -1525,9 +2191,28 @@
               <header class="app-topbar">
                 <div><p class="eyebrow">YOUR HEALTH, ORGANIZED</p><p class="topbar-date">${esc(dateLabel)}</p></div>
                 <div class="topbar-right">
+                  <button type="button" class="hw-status-chip ${hwState.connected ? "is-connected" : ""}" data-nav="hardware" title="Open Hardware Box">
+                    <span class="hw-dot" aria-hidden="true"></span>
+                    <span>${hwState.connected ? "ESP32 USB Connected" : "Connect ESP32"}</span>
+                  </button>
                   <div class="account-summary"><span class="account-avatar">${esc(profile.name.charAt(0).toUpperCase())}</span><span>${esc(profile.name)}</span></div>
                 </div>
               </header>
+              ${alarmState.active ? `
+                <section class="alarm-banner" role="alert">
+                  <div class="alarm-banner-info">
+                    <span class="alarm-banner-icon">${iconSvg("volume", 22)}</span>
+                    <div>
+                      <strong>Empty Medicine Box Alarm Active</strong>
+                      <span>${esc(alarmState.reason)}</span>
+                    </div>
+                  </div>
+                  <div class="alarm-banner-actions">
+                    <button type="button" class="btn btn-glass btn-sm" id="banner-silence-btn">${iconSvg("volumeOff", 15)} Silence Both Alarms</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-nav="hardware">${iconSvg("cpu", 15)} Hardware Box</button>
+                  </div>
+                </section>
+              ` : ""}
               ${content}
               <footer class="app-footer">
                 <span>Personal organization only. Confirm medicine names and instructions with a qualified healthcare professional.</span>
@@ -1663,6 +2348,11 @@
             });
             writeJson(STORAGE_KEYS.medicines, meds);
             showToast("Medicine added.", "success");
+            if (hwState.connected) void syncStateToEsp();
+            if (stock === 0) {
+              void triggerDualEmptyAlarm(`${name} was saved with 0 stock (empty box).`, "web", true);
+              return;
+            }
             render();
           };
         }
@@ -1677,8 +2367,14 @@
               return;
             }
             const meds = getMedicines().map((m) => (m.id === id ? { ...m, stock: val } : m));
+            const target = meds.find((m) => m.id === id);
             writeJson(STORAGE_KEYS.medicines, meds);
             showToast("Stock updated.", "success");
+            if (hwState.connected) void syncStateToEsp();
+            if (val === 0 && target) {
+              void triggerDualEmptyAlarm(`${target.name} stock reached 0 (medicine box empty)!`, "web", true);
+              return;
+            }
             render();
           };
         });
@@ -1720,9 +2416,11 @@
             const medId = btn.getAttribute("data-dose-med");
             const time = btn.getAttribute("data-dose-time");
             const status = btn.getAttribute("data-dose-status");
+            let emptiedMed = null;
             const meds = getMedicines().map((m) => {
               if (m.id !== medId) return m;
               const nextStock = status === "taken" && m.stock > 0 ? m.stock - 1 : m.stock;
+              if (status === "taken" && nextStock === 0) emptiedMed = m;
               return { ...m, stock: nextStock };
             });
             writeJson(STORAGE_KEYS.medicines, meds);
@@ -1737,9 +2435,100 @@
             });
             writeJson(STORAGE_KEYS.doses, doses);
             showToast(status === "taken" ? "Dose marked as taken." : "Dose marked as skipped.", "success");
+            if (hwState.connected) void syncStateToEsp();
+            if (emptiedMed) {
+              void triggerDualEmptyAlarm(`${emptiedMed.name} is now empty (0 pills remaining)!`, "web", true);
+              return;
+            }
             render();
           };
         });
+
+        const bannerSilenceBtn = document.getElementById("banner-silence-btn");
+        if (bannerSilenceBtn) bannerSilenceBtn.onclick = () => void silenceDualAlarm(true);
+
+        const hwConnectBtn = document.getElementById("hw-connect-btn");
+        if (hwConnectBtn) hwConnectBtn.onclick = () => void connectEsp32Usb();
+
+        const hwDisconnectBtn = document.getElementById("hw-disconnect-btn");
+        if (hwDisconnectBtn) hwDisconnectBtn.onclick = () => void disconnectEsp32Usb();
+
+        const hwTriggerBtn = document.getElementById("hw-trigger-alarm-btn");
+        if (hwTriggerBtn) {
+          hwTriggerBtn.onclick = () => {
+            void triggerDualEmptyAlarm("Empty box alarm triggered across Web & ESP32!", "manual_test", true);
+          };
+        }
+
+        const hwSilenceBtn = document.getElementById("hw-silence-alarm-btn");
+        if (hwSilenceBtn) hwSilenceBtn.onclick = () => void silenceDualAlarm(true);
+
+        const hwSyncBtn = document.getElementById("hw-sync-btn");
+        if (hwSyncBtn) {
+          hwSyncBtn.onclick = async () => {
+            await syncStateToEsp();
+            showToast(hwState.connected ? "Schedule synced to ESP32 4MB flash." : "Command logged (connect ESP32 over USB Type-C to transmit).", "success");
+            render();
+          };
+        }
+
+        const hwNotifBtn = document.getElementById("hw-enable-notif-btn");
+        if (hwNotifBtn) {
+          hwNotifBtn.onclick = async () => {
+            if (!("Notification" in window)) {
+              showToast("This browser does not support notifications.", "error");
+              return;
+            }
+            const perm = await Notification.requestPermission();
+            notificationsEnabled = perm === "granted";
+            if (notificationsEnabled) {
+              startReminderPolling();
+              showToast("Web empty-box & reminder notifications enabled.", "success");
+            } else {
+              showToast("Notifications were not enabled.", "error");
+            }
+            render();
+          };
+        }
+
+        const hwCmdForm = document.getElementById("hw-cmd-form");
+        if (hwCmdForm) {
+          hwCmdForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const input = document.getElementById("hw-cmd-input");
+            const val = input ? input.value.trim() : "";
+            if (!val) return;
+            await sendEspCommand(val);
+            if (input) input.value = "";
+            render();
+          };
+        }
+
+        const hwDownloadBtn = document.getElementById("hw-download-ino-btn");
+        if (hwDownloadBtn) {
+          hwDownloadBtn.onclick = () => {
+            const blob = new Blob([ESP32_FIRMWARE_INO], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "esp32_medicare_box.ino";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+            showToast("Downloaded esp32_medicare_box.ino.", "success");
+          };
+        }
+
+        const hwCopyBtn = document.getElementById("hw-copy-ino-btn");
+        if (hwCopyBtn) {
+          hwCopyBtn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(ESP32_FIRMWARE_INO);
+              showToast("ESP32 firmware copied to clipboard.", "success");
+            } catch {
+              showToast("Could not copy automatically; use Download instead.", "error");
+            }
+          };
+        }
 
         const fileInput = document.getElementById("rx-file-input");
         if (fileInput) {
